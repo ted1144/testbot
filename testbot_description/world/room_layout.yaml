@@ -1,0 +1,24 @@
+# 방 배치도. 이 파일 하나에서 Gazebo 월드(room.world)와 2D 지도(room_map.pgm/yaml)를 같이 만듭니다.
+#   python3 tools/make_room.py
+# 좌표는 미터, 월드 좌표 = 지도 좌표(지도 원점은 자동 계산). 로봇은 (0, 0)에서 +x 방향으로 스폰됩니다.
+# box: x,y = 중심, w = x방향 길이, h = y방향 길이 (yaw[도]로 회전 가능). cylinder: x,y = 중심, r = 반지름.
+name: room
+resolution: 0.05        # 지도 해상도 (m/픽셀) — 기존 robot_map과 같음
+margin: 0.5             # 지도 가장자리 여백 (알 수 없음 영역)
+room: {x0: -3.0, y0: -3.0, x1: 4.0, y1: 3.0}    # 벽 안쪽 면 = 자유 공간 범위
+spawn: {x: 0.0, y: 0.0}                          # 이 주변 0.6m는 비어 있어야 함 (생성기가 검사)
+
+boxes:
+  # 바깥 벽 (두께 0.15m, 높이 1.0m). 벽의 안쪽 면이 room 범위와 일치하도록 배치.
+  - {name: wall_n, x: 0.5,   y: 3.075,  w: 7.3,  h: 0.15, height: 1.0, material: Gazebo/Bricks}
+  - {name: wall_s, x: 0.5,   y: -3.075, w: 7.3,  h: 0.15, height: 1.0, material: Gazebo/Bricks}
+  - {name: wall_w, x: -3.075, y: 0.0,   w: 0.15, h: 6.0,  height: 1.0, material: Gazebo/Bricks}
+  - {name: wall_e, x: 4.075,  y: 0.0,   w: 0.15, h: 6.0,  height: 1.0, material: Gazebo/Bricks}
+  # 안쪽 장애물: 일부러 좌우/상하 비대칭으로 배치 (비슷한 물체가 반복되면 AMCL이 헷갈림)
+  - {name: crate_a,     x: 1.8,  y: 1.2,  w: 0.7, h: 0.7,  height: 0.8, material: Gazebo/Wood}
+  - {name: partition_c, x: 2.2,  y: -1.3, w: 1.6, h: 0.15, height: 0.8, material: Gazebo/WoodPallet}
+  - {name: partition_d, x: -1.6, y: 1.4,  w: 0.15, h: 1.4, height: 0.8, material: Gazebo/WoodPallet}
+  - {name: crate_e,     x: 3.0,  y: 1.8,  w: 0.5, h: 0.5,  height: 0.8, yaw: 20, material: Gazebo/Wood}
+
+cylinders:
+  - {name: pillar_b, x: -1.2, y: -1.6, r: 0.25, height: 0.8, material: Gazebo/Wood}

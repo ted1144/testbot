@@ -1,0 +1,166 @@
+<?xml version="1.0" ?>
+<robot name="robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find testbot_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find testbot_description)/urdf/robot.trans" />
+<xacro:include filename="$(find testbot_description)/urdf/robot.gazebo" />
+<!-- base_footprint: 땅바닥 기준 가상 프레임 (tedbot과 동일한 패턴) -->
+<link name="base_footprint" />
+
+<joint name="base_footprint_joint" type="fixed">
+  <parent link="base_footprint"/>
+  <child link="base_link"/>
+  <origin xyz="0 0 -0.008112" rpy="0 0 0"/>
+</joint>
+
+<link name="base_link">
+  <inertial>
+    <origin xyz="-0.006607034966328921 0.005312289787992312 0.06277791217244491" rpy="0 0 0"/>
+    <!-- 원래 값(8.212kg)은 Fusion 기본 재질(철, 7.86g/cm3)로 계산된 것이었습니다.
+         ABS 플라스틱(1.04g/cm3) 기준으로 환산(x0.1322766) — 실제 프린팅 시 이쪽이 맞습니다.
+         Fusion에서 재질을 바꿔 재익스포트하면 이 값들을 다시 정확히 계산해서 덮어써야 합니다. -->
+    <mass value="1.08626"/>
+    <inertia ixx="0.0061624" iyy="0.0067362" izz="0.0103557" ixy="-3.97e-07" iyz="3.97e-07" ixz="-8.069e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find testbot_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find testbot_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="right_wheel_1_1">
+  <inertial>
+    <origin xyz="1.6805156934779353e-07 0.009519686719013001 2.5146886020038783e-07" rpy="0 0 0"/>
+    <!-- 원래 값도 철(7.86g/cm3) 기준이었습니다. 바퀴는 고무/플라스틱(ABS 기준, 1.04g/cm3)으로 환산(x0.1323865). -->
+    <mass value="0.046889"/>
+    <inertia ixx="1.9726e-05" iyy="3.4156e-05" izz="1.9726e-05" ixy="0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.057696 0.101448 -0.040112" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find testbot_description)/meshes/right_wheel_1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.057696 0.101448 -0.040112" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find testbot_description)/meshes/right_wheel_1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="left_wheel_1_1">
+  <inertial>
+    <origin xyz="1.680515729074461e-07 -0.009520528367988446 2.5146885927751494e-07" rpy="0 0 0"/>
+    <!-- 오른쪽 바퀴와 동일하게 ABS 환산 적용 -->
+    <mass value="0.046889"/>
+    <inertia ixx="1.9726e-05" iyy="3.4156e-05" izz="1.9726e-05" ixy="0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.057696 -0.112052 -0.040112" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find testbot_description)/meshes/left_wheel_1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.057696 -0.112052 -0.040112" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find testbot_description)/meshes/left_wheel_1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="lidar_link_1_1">
+  <inertial>
+    <origin xyz="-0.00012150130589756942 0.0049708559580272475 0.021723724478515963" rpy="0 0 0"/>
+    <mass value="1.42560871308931"/>
+    <inertia ixx="0.000713" iyy="0.000709" izz="0.000947" ixy="-3e-06" iyz="-7e-06" ixz="2e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.001239 -0.000909 -0.115112" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find testbot_description)/meshes/lidar_link_1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.001239 -0.000909 -0.115112" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find testbot_description)/meshes/lidar_link_1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="Revolute 12" type="continuous">
+  <origin xyz="-0.057696 -0.101448 0.040112" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="right_wheel_1_1"/>
+  <!-- 왼쪽 바퀴(Revolute 13)와 같은 축 위에 있는 바퀴라 회전축 방향도 같아야 합니다.
+       원래 -1.0(왼쪽과 반대)이던 걸 1.0으로 통일 — 이게 "전진→회전" 버그의 원인이었습니다. -->
+  <axis xyz="0 1 0"/>
+</joint>
+
+<joint name="Revolute 13" type="continuous">
+  <origin xyz="-0.057696 0.112052 0.040112" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="left_wheel_1_1"/>
+  <axis xyz="-0.0 1.0 -0.0"/>
+</joint>
+
+<joint name="Rigid 14" type="fixed">
+  <origin xyz="-0.001239 0.000909 0.115112" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="lidar_link_1_1"/>
+</joint>
+
+<!-- RGB-D 카메라: RTAB-Map 비주얼 SLAM 테스트용. 실물 메쉬 없이 상자로 표현 (imu_link와 같은 패턴).
+     base_link 앞쪽 정면, 라이다보다 낮은 위치에 전방을 향하도록 배치. -->
+<link name="camera_link">
+  <inertial>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <mass value="0.05"/>
+    <inertia ixx="1e-05" iyy="1e-05" izz="1e-05" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.03 0.09 0.025"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <box size="0.03 0.09 0.025"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="camera_joint" type="fixed">
+  <origin xyz="0.12 0 0.05" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="camera_link"/>
+</joint>
+
+<!-- 광학 프레임: ROS 카메라 이미지 규약(Z-forward, X-right, Y-down)에 맞추기 위한 보조 프레임.
+     camera_link는 로봇 규약(X-forward)이라 depth_camera 플러그인이 요구하는 광학 규약과 축이 다름. -->
+<link name="camera_link_optical"/>
+
+<joint name="camera_optical_joint" type="fixed">
+  <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+  <parent link="camera_link"/>
+  <child link="camera_link_optical"/>
+</joint>
+
+</robot>

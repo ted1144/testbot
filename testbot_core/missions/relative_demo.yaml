@@ -1,0 +1,21 @@
+# 상대 이동 예제: 지도 좌표가 아니라 "지금 있는 자리에서" 움직입니다.
+#   drive  : distance(m) 양수 = 전진, 음수 = 후진, speed(m/s, 기본 0.15)
+#   rotate : degrees(도) 양수 = 왼쪽, 음수 = 오른쪽
+# 장애물에 닿을 것 같으면 로봇이 스스로 멈추고 failed로 끝납니다.
+mission:
+  name: relative_demo
+  initial: forward
+  outcomes: [finished, aborted]
+  states:
+    forward:
+      type: drive
+      distance: 1.0
+      transitions: {succeeded: turn_left, failed: aborted, canceled: aborted, timeout: aborted}
+    turn_left:
+      type: rotate
+      degrees: 90
+      transitions: {succeeded: back_up, failed: aborted, canceled: aborted, timeout: aborted}
+    back_up:
+      type: drive
+      distance: -0.5
+      transitions: {succeeded: finished, failed: aborted, canceled: aborted, timeout: aborted}
